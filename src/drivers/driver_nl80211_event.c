@@ -3569,16 +3569,12 @@ static void nl80211_vendor_event(struct i802_bss *bss, struct nlattr **tb)
 	case OUI_BRCM:
 		nl80211_vendor_event_brcm(drv, subcmd, data, len);
 		break;
-<<<<<<< HEAD
 #endif /* CONFIG_DRIVER_NL80211_BRCM || CONFIG_DRIVER_NL80211_SYNA */
-=======
-#endif /* CONFIG_DRIVER_NL80211_BRCM || CONFIG_DRIVER_NL80211_SYNA || CONFIG_BRCM_SAE */
 #ifdef CONFIG_MTK_COMMON
 	case OUI_MTK:
-	    nl80211_vendor_event_mtk(drv, subcmd, data, len);
-	    break;
+		nl80211_vendor_event_mtk(drv, subcmd, data, len);
+		break;
 #endif /* CONFIG_MTK_COMMON */
->>>>>>> 39200b6c (wpa_supplicant: Import MediaTek wlan chips OUI and WAPI changes)
 	default:
 		wpa_printf(MSG_DEBUG, "nl80211: Ignore unsupported vendor event");
 		break;
